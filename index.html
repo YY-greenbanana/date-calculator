@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间节点计算器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>时间节点计算器</h1>
+            <p>帮助计算重要的时间节点和续签日期</p>
+        </header>
+
+        <div class="calculators">
+            <!-- 下次进入香港日期计算器 -->
+            <div class="calculator-card">
+                <h2>下次进入香港日期计算器</h2>
+                <div class="input-group">
+                    <label for="hk-date">请输入起始日期 (yyyy/mm/dd):</label>
+                    <input type="text" id="hk-date" placeholder="例如: 2024/01/01" maxlength="10">
+                    <button onclick="calculateHKDates()">计算</button>
+                </div>
+                <div class="results" id="hk-results">
+                    <div class="result-item">
+                        <span class="label">90天后:</span>
+                        <span class="date" id="hk-90-days">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">180天后:</span>
+                        <span class="date" id="hk-180-days">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下次续签申请日期计算器 -->
+            <div class="calculator-card">
+                <h2>下次续签申请日期计算器</h2>
+                <div class="input-group">
+                    <label for="renewal-date">请输入起始日期 (yyyy/mm/dd):</label>
+                    <input type="text" id="renewal-date" placeholder="例如: 2024/01/01" maxlength="10">
+                    <button onclick="calculateRenewalDates()">计算</button>
+                </div>
+                <div class="results" id="renewal-results">
+                    <!-- 1年组 -->
+                    <div class="renewal-1-year-group">
+                        <div class="result-item">
+                            <span class="label">1年后:</span>
+                            <span class="date" id="renewal-1-year">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">1年后提前28天申请:</span>
+                            <span class="date" id="renewal-1-year-28-days">-</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 2年组 -->
+                    <div class="renewal-2-year-group">
+                        <div class="result-item">
+                            <span class="label">2年后:</span>
+                            <span class="date" id="renewal-2-years">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">2年后提前28天申请:</span>
+                            <span class="date" id="renewal-2-years-28-days">-</span>
+                        </div>
+                    </div>
+                    
+                    <!-- 3年组 -->
+                    <div class="renewal-3-year-group">
+                        <div class="result-item">
+                            <span class="label">3年后:</span>
+                            <span class="date" id="renewal-3-years">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">3年后提前28天申请:</span>
+                            <span class="date" id="renewal-3-years-28-days">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>使用说明</h3>
+            <ul>
+                <li>日期格式：请使用 yyyy/mm/dd 格式，例如：2024/01/01</li>
+                <li>香港日期计算器：计算90天和180天后的日期</li>
+                <li>续签申请计算器：计算2年后的日期和提前28天的申请日期</li>
+                <li>所有计算结果都会自动显示在下方</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
